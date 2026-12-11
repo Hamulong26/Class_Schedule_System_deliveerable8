@@ -1,8 +1,20 @@
 package model;
 
-public record User(int id, String username, String password, String role, String status) {
-    @Override
-    public String toString() {
-        return String.format("%-4d %-12s %-16s %-10s", id, username, role, status);
+public class User {
+    private int id;
+    private String username;
+    private String role;
+    private String status;
+
+    public User(int id, String username, String role, String status) {
+        this.id = id;
+        this.username = username;
+        this.role = role;
+        this.status = status;
     }
+
+    public int getId() { return id; }
+    public String getUsername() { return username; }
+    public String getRole() { return role; }
+    public String getStatus() { return status; }
 }

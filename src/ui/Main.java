@@ -1,18 +1,31 @@
 package ui;
 
 import dao.DatabaseInitializer;
-import dao.UserDao;
+
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        DatabaseInitializer.initializeDatabase();
+        DatabaseInitializer.initialize();
 
-        UserDao userDao = new UserDao();
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("=== Class Schedule Management System ===");
+        System.out.println("\n--- System Authentication ---");
 
-        Authentication.start(userDao, sc);
+        Authentication.login(scanner);
 
-        sc.close();
+        String role = Authentication.getLastRole();
+        int userId = Authentication.getLastUserId();
+        String username = Authentication.getLastUsername();
+
+        if ("ADMIN".equalsIgnoreCase(role)) {
+            AdminDashBoard.showAdminMenu(scanner);
+        } else if ("TEACHER".equalsIgnoreCase(role)) {
+            TeacherDashBoard.showMenu(scanner, null);
+        } else {
+            StudentDashBoard.showMenu(scanner, userId, username);
+        }
+
+        scanner.close();
     }
 }
